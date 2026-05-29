@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบประเมินพฤติกรรม SNAP-IV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:#f5f5f5;color:#222;font-size:15px}
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap');
+.container{max-width:800px;margin:0 auto;padding:20px}
+h1{text-align:center;font-size:18px;font-weight:600;margin-bottom:20px;padding:14px;background:#fff;border-radius:8px;border:1px solid #ddd}
+.info-card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:16px;margin-bottom:16px}
+.info-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:10px}
+.info-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{font-size:12px;color:#666;display:block;margin-bottom:4px}
+.field input{width:100%;border:none;border-bottom:1px solid #ccc;padding:4px 2px;font-size:14px;font-family:inherit;background:transparent;outline:none}
+.field input:focus{border-bottom-color:#1a73e8}
+.note{font-size:12px;color:#666;margin-top:10px;line-height:1.6}
+.table-card{background:#fff;border:1px solid #ddd;border-radius:8px;overflow:hidden;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{background:#f8f8f8}
+th{font-size:12px;font-weight:500;color:#555;padding:8px 4px;border-bottom:1px solid #ddd;text-align:center;vertical-align:bottom;line-height:1.3}
+th.q{text-align:left;width:50%;padding-left:12px}
+td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td.q{font-size:13px;padding-left:12px;line-height:1.4}
+td.num{font-size:11px;color:#888}
+td.rc{text-align:center}
+.sec-row td{background:#f0f4ff;font-size:12px;font-weight:600;color:#3c4a9e;padding:6px 12px}
+input[type=radio]{width:15px;height:15px;accent-color:#1a73e8;cursor:pointer}
+tr:nth-child(even):not(.sec-row-tr) td{background:#fafafa}
+.cutoff{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:12px;color:#555;margin-bottom:16px;line-height:1.7}
+.cutoff b{color:#222}
+.url-section{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.url-section label{font-size:12px;color:#666;display:block;margin-bottom:6px}
+.url-section input{width:100%;border:1px solid #ccc;border-radius:6px;padding:7px 10px;font-size:12px;font-family:monospace;outline:none}
+.url-section input:focus{border-color:#1a73e8}
+.btns{display:flex;gap:10px;margin-bottom:16px}
+.btn{flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;background:#fff;font-size:14px;font-family:inherit;font-weight:500;cursor:pointer}
+.btn:hover{background:#f5f5f5}
+.btn-primary{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.btn-primary:hover{background:#1558b0}
+.toast{display:none;padding:10px 14px;border-radius:6px;font-size:13px;margin-bottom:14px;line-height:1.5}
+.toast-ok{background:#e6f4ea;color:#137333;border:1px solid #a8d5b5}
+.toast-err{background:#fce8e6;color:#c5221f;border:1px solid #f5c6c5}
+.toast-load{background:#e8f0fe;color:#1a73e8;border:1px solid #aecbfa}
+.results{display:none;background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:16px}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.sc{background:#f8f8f8;border-radius:6px;padding:10px 12px;border:1px solid #eee}
+.sc-label{font-size:11px;color:#666;margin-bottom:4px;line-height:1.3}
+.sc-val{font-size:22px;font-weight:600;color:#222}
+.sc-max{font-size:12px;color:#888}
+.flag{font-size:13px;padding:8px 12px;border-radius:6px;margin-bottom:6px;line-height:1.5}
+.flag-ok{background:#e6f4ea;color:#137333;border:1px solid #a8d5b5}
+.flag-warn{background:#fce8e6;color:#c5221f;border:1px solid #f5c6c5}
+.footnote{font-size:11px;color:#888;margin-top:10px;padding-top:10px;border-top:1px solid #eee;line-height:1.6}
+@media(max-width:600px){
+  .info-grid{grid-template-columns:1fr 1fr}
+  .score-grid{grid-template-columns:1fr}
+  .btns{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>แบบประเมินพฤติกรรม SNAP-IV (Short Form)</h1>
+
+  <div class="info-card">
+    <div class="info-grid">
+      <div class="field"><label>ชื่อเด็ก</label><input id="childName" type="text" placeholder="ชื่อ-นามสกุล"></div>
+      <div class="field"><label>เพศ</label><input id="gender" type="text" placeholder="ชาย / หญิง"></div>
+      <div class="field"><label>อายุ (ปี)</label><input id="age" type="text" placeholder="เช่น 8"></div>
+      <div class="field"><label>ชั้นเรียน</label><input id="grade" type="text" placeholder="เช่น ป.2"></div>
+    </div>
+    <div class="info-grid2">
+      <div class="field"><label>ผู้ประเมินมีความสัมพันธ์กับเด็กเป็น</label><input id="rater" type="text" placeholder="ผู้ปกครอง / ครู"></div>
+      <div class="field"><label>วันที่ประเมิน</label><input id="assessDate" type="date"></div>
+    </div>
+    <div class="note">กรุณาทำเครื่องหมาย ✓ ว่าอาการในแต่ละข้อนั้นตรงกับลักษณะของเด็กที่ท่านประเมินเพียงใด</div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th class="q"></th>
+          <th>ไม่เลย<br><span style="font-size:10px;color:#999">(0)</span></th>
+          <th>นิดหน่อย<br><span style="font-size:10px;color:#999">(1)</span></th>
+          <th>ค่อนข้างมาก<br><span style="font-size:10px;color:#999">(2)</span></th>
+          <th>มากที่สุด<br><span style="font-size:10px;color:#999">(3)</span></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="cutoff">
+    <b>เกณฑ์ Cutoff (คะแนนรวม):</b><br>
+    ผู้ปกครอง (Parent): ขาดสมาธิ ≥16 / ไฮเปอร์ ≥14 / ODD ≥12<br>
+    ครู (Teacher): ขาดสมาธิ ≥18 / ไฮเปอร์ ≥11 / ODD ≥8
+  </div>
+
+  <div class="url-section">
+    <label>Google Apps Script URL (สำหรับบันทึกลง Google Sheets)</label>
+    <input id="endpoint" type="text" placeholder="https://script.google.com/macros/s/XXXXXXX/exec">
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="results" id="results">
+    <div class="score-grid" id="score-grid"></div>
+    <div id="flags"></div>
+    <div class="footnote">ผลนี้เป็นการคัดกรองเบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยโรค ควรปรึกษาแพทย์หรือนักจิตวิทยาเพื่อการประเมินที่สมบูรณ์</div>
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-primary" onclick="submitForm()">บันทึกลง Google Sheets</button>
+    <button class="btn" onclick="calcOnly()">ดูผลเฉยๆ (ไม่บันทึก)</button>
+    <button class="btn" style="flex:0.4" onclick="resetAll()">ล้างข้อมูล</button>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzeNRGOtfv4HTlSgp28G4pfwJtw9BtOo20FVvOb4rer3fj6yYH0jhCUYnf4Tb-4lqWleg/exec";
+
+const SECTIONS=[
+  {label:'ขาดสมาธิ (Inattention) — ข้อ 1–9',items:[
+    'มักไม่ละเอียดรอบคอบหรือสะเพร่าในการทำงานต่างๆ เช่น การบ้าน',
+    'ทำอะไรนานๆ ไม่ได้',
+    'ดูเหมือนไม่ค่อยฟังเวลามีคนพูดด้วย',
+    'มักทำการบ้านไม่เสร็จ หรือทำงานที่ได้รับมอบหมายไม่สำเร็จ',
+    'จัดระเบียบงานและกิจกรรมต่างๆ ไม่เป็น',
+    'มักหลีกเลี่ยงกิจกรรมที่ต้องใช้ความอดทนในการทำให้สำเร็จ',
+    'ทำของหายบ่อยๆ (เช่น ของเล่น สมุดจดงาน เครื่องเขียน ฯลฯ)',
+    'วอกแวกง่าย','ขี้ลืม'
+  ]},
+  {label:'ไฮเปอร์/หุนหันพลันแล่น (Hyperactivity-Impulsivity) — ข้อ 10–18',items:[
+    'มือเท้ายุกยิก นั่งบิดตัวไปมา',
+    'นั่งไม่ติด ชอบลุกจากที่นั่งในชั้นเรียนหรือจากที่ที่ควรนั่งเรียบร้อย',
+    'วิ่งหรือปีนป่ายมากเกินควรอย่างไม่รู้กาละเทศะ',
+    'เล่นหรือทำกิจกรรมเงียบๆ ไม่เป็น',
+    'พร้อมจะเคลื่อนไหวอยู่เสมอ เหมือน "ติดเครื่อง" อยู่ตลอดเวลา',
+    'พูดมาก','มักโพล่งคำตอบออกมาก่อนจะฟังคำถามจบ',
+    'ไม่ชอบรอคิว','ชอบสอดแทรกกิจธุระ (เช่น พูดแทรกขณะผู้ใหญ่กำลังสนทนากัน)'
+  ]},
+  {label:'ต่อต้านท้าทาย (ODD) — ข้อ 19–26',items:[
+    'อารมณ์เสียง่าย','ชอบโต้เถียงกับผู้ใหญ่',
+    'ไม่ยอมทำตามสิ่งที่ผู้ใหญ่สั่งหรือวางกฎเกณฑ์ไว้',
+    'จงใจก่อกวนผู้อื่น',
+    'มักด่าหนีผู้อื่นในสิ่งที่ตนเองทำผิด',
+    'ขี้ขำคาญ','โกรธซึ่งบึ้งตึงเป็นประจำ','เจ้าคิดเจ้าแค้น'
+  ]}
+];
+
+(function(){
+  const tb=document.getElementById('tbody');
+  document.getElementById('endpoint').value=SCRIPT_URL;
+  let n=1;
+  SECTIONS.forEach(sec=>{
+    const sr=document.createElement('tr');
+    sr.className='sec-row-tr';
+    sr.innerHTML=`<td colspan="5" style="background:#f0f4ff;font-size:12px;font-weight:600;color:#3c4a9e;padding:6px 12px">${sec.label}</td>`;
+    tb.appendChild(sr);
+    sec.items.forEach((txt)=>{
+      const tr=document.createElement('tr');
+      let c=`<td class="q"><span class="num" style="font-size:11px;color:#aaa">${n}. </span>${txt}</td>`;
+      for(let v=0;v<4;v++) c+=`<td class="rc"><input type="radio" name="q${n}" value="${v}"></td>`;
+      tr.innerHTML=c; tb.appendChild(tr); n++;
+    });
+  });
+})();
+
+function getAnswers(){
+  const ans=[];let miss=0;
+  for(let i=1;i<=26;i++){
+    const s=document.querySelector(`input[name="q${i}"]:checked`);
+    ans.push(s?parseInt(s.value):null);
+    if(!s)miss++;
+  }
+  return{ans,miss};
+}
+
+function showResults(ans){
+  const inS=ans.slice(0,9).reduce((a,b)=>a+(b||0),0);
+  const hiS=ans.slice(9,18).reduce((a,b)=>a+(b||0),0);
+  const odS=ans.slice(18,26).reduce((a,b)=>a+(b||0),0);
+  document.getElementById('results').style.display='block';
+  document.getElementById('score-grid').innerHTML=`
+    <div class="sc"><div class="sc-label">ขาดสมาธิ (IN)<br>ข้อ 1–9</div><div class="sc-val">${inS}<span class="sc-max"> /27</span></div></div>
+    <div class="sc"><div class="sc-label">ไฮเปอร์/หุนหัน (HI)<br>ข้อ 10–18</div><div class="sc-val">${hiS}<span class="sc-max"> /27</span></div></div>
+    <div class="sc"><div class="sc-label">ต่อต้านท้าทาย (ODD)<br>ข้อ 19–26</div><div class="sc-val">${odS}<span class="sc-max"> /24</span></div></div>
+  `;
+  const rules=[{l:'ขาดสมาธิ (IN)',s:inS,pc:16,tc:18},{l:'ไฮเปอร์/หุนหัน (HI)',s:hiS,pc:14,tc:11},{l:'ต่อต้านท้าทาย (ODD)',s:odS,pc:12,tc:8}];
+  document.getElementById('flags').innerHTML=rules.map(r=>{
+    const over=r.s>=r.pc||r.s>=r.tc;
+    return `<div class="flag ${over?'flag-warn':'flag-ok'}"><b>${r.l}:</b> ${r.s} คะแนน — ${over?'เกินเกณฑ์ ควรส่งพบแพทย์':'ไม่เกินเกณฑ์'}</div>`;
+  }).join('');
+}
+
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.className='toast toast-'+type;
+  t.textContent=msg;
+  t.style.display='block';
+  if(type==='ok')setTimeout(()=>t.style.display='none',5000);
+}
+
+function calcOnly(){
+  const{ans,miss}=getAnswers();
+  if(miss)showToast(`ยังไม่ได้ตอบ ${miss} ข้อ — แสดงผลเฉพาะข้อที่ตอบแล้ว`,'load');
+  else document.getElementById('toast').style.display='none';
+  showResults(ans);
+}
+
+async function submitForm(){
+  const{ans,miss}=getAnswers();
+  if(miss){showToast(`กรุณาตอบให้ครบ — ยังไม่ได้ตอบ ${miss} ข้อ`,'err');return;}
+  const childName=document.getElementById('childName').value.trim();
+  if(!childName){showToast('กรุณาระบุชื่อเด็ก','err');return;}
+  const url=document.getElementById('endpoint').value.trim();
+  if(!url){showToast('กรุณาใส่ Apps Script URL','err');return;}
+  showToast('กำลังบันทึกข้อมูล...','load');
+  const payload={
+    childName,
+    gender:document.getElementById('gender').value,
+    age:document.getElementById('age').value,
+    grade:document.getElementById('grade').value,
+    rater:document.getElementById('rater').value,
+    assessDate:document.getElementById('assessDate').value,
+    answers:ans
+  };
+  try{
+    const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+    const json=await res.json();
+    if(json.status==='ok'){showToast('บันทึกลง Google Sheets สำเร็จ','ok');showResults(ans);}
+    else showToast('เกิดข้อผิดพลาด: '+json.message,'err');
+  }catch(e){
+    showToast('ไม่สามารถเชื่อมต่อได้ — ตรวจสอบ URL และสิทธิ์การเข้าถึง','err');
+  }
+}
+
+function resetAll(){
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  ['childName','gender','age','grade','rater','assessDate'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('results').style.display='none';
+  document.getElementById('toast').style.display='none';
+}
+</script>
+</body>
+</html>
